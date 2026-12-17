@@ -1,0 +1,35 @@
+[project]
+name = "localvault-sdk"
+version = "0.2.1"
+description = "Python SDK for LocalVault, the on-premise AI platform by Sacco AI: client, CLI login and server-side identity"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Sacco AI Consulting", email = "info@saccoai.com" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+server = ["PyJWT[crypto]>=2.15"]
+
+[project.urls]
+Homepage = "https://localvault.ai"
+Repository = "https://github.com/localvault-ai/localvault-sdk-python"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "LICENSE", "pyproject.toml"]
